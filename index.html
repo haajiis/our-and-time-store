@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أَريجُ الوَقار — متجر العطور والبخور الفاخر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #0b0908;
+      --bg-elevated: #14100d;
+      --bg-card: #1a1511;
+      --bg-card-hover: #221b16;
+      --text-ivory: #f6f0e6;
+      --text-muted: #b7ab9a;
+      --text-dim: #857867;
+      --gold-primary: #c9a25e;
+      --gold-bright: #e4c282;
+      --gold-deep: #8b682d;
+      --border-subtle: rgba(201, 162, 94, 0.18);
+      --border-strong: rgba(201, 162, 94, 0.45);
+      --danger: #c95656;
+      --success: #4ea874;
+      --shadow-luxury: 0 22px 55px rgba(0, 0, 0, 0.55);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: var(--bg-obsidian);
+      color: var(--text-ivory);
+      line-height: 1.7;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(201, 162, 94, 0.08), transparent 36%),
+        radial-gradient(circle at 85% 24%, rgba(139, 104, 45, 0.09), transparent 40%);
+    }
+
+    h1, h2, h3, .brand-serif {
+      font-family: 'Amiri', serif;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    button, input, select, textarea {
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1240px, 92%);
+      margin-inline: auto;
+    }
+
+    /* Top Announcement Bar */
+    .top-bar {
+      background: linear-gradient(90deg, #16110d, #241b13, #16110d);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 9px 0;
+      font-size: 0.88rem;
+      color: var(--gold-bright);
+      text-align: center;
+    }
+
+    .top-bar span code {
+      background: rgba(201, 162, 94, 0.16);
+      color: var(--gold-bright);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      border: 1px solid rgba(201, 162, 94, 0.35);
+    }
+
+    /* Header */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(11, 9, 8, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 76px;
+    }
+
+    .brand-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1px;
+    }
+
+    .brand-logo .brand-serif {
+      font-size: 1.85rem;
+      line-height: 1.1;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-logo .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-ivory);
+      text-decoration: none;
+      font-size: 0.96rem;
+      font-weight: 500;
+      position: relative;
+      padding-block: 4px;
+      transition: color var(--transition);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--gold-bright);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold-bright);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 42px;
+      padding-inline: 14px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-ivory);
+      font-size: 0.9rem;
+      transition: all var(--transition);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--gold-primary);
+      background: var(--bg-card-hover);
+      transform: translateY(-1px);
+    }
+
+    .badge-count {
+      background: var(--gold-primary);
+      color: #120e0a;
+      font-weight: 800;
+      font-size: 0.76rem;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding-inline: 5px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 54px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(201, 162, 94, 0.12);
+      border: 1px solid var(--border-strong);
+      color: var(--gold-bright);
+      font-size: 0.86rem;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 4.4vw, 3.6rem);
+      line-height: 1.22;
+      margin-bottom: 16px;
+      color: var(--text-ivory);
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--gold-bright);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.04rem;
+      max-width: 58ch;
+      margin-bottom: 26px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-primary));
+      color: #140f0a;
+      font-weight: 800;
+      font-size: 0.96rem;
+      box-shadow: 0 10px 26px rgba(201, 162, 94, 0.24);
+      transition: all var(--transition);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(201, 162, 94, 0.36);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text-ivory);
+      font-weight: 600;
+      font-size: 0.96rem;
+      transition: all var(--transition);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+      background: rgba(201, 162, 94, 0.07);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--gold-bright);
+      font-weight: 800;
+    }
+
+    .stat-box span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .hero-showcase {
+      position: relative;
+      background: linear-gradient(160deg, #211912, #120e0b);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-luxury);
+      overflow: hidden;
+    }
+
+    .hero-showcase::before {
+      content: "";
+      position: absolute;
+      inset: -40% -20% auto auto;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(228, 194, 130, 0.22), transparent 70%);
+      pointer-events: none;
+    }
+
+    .showcase-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--gold-bright);
+      border: 1px solid var(--border-subtle);
+      background: rgba(0, 0, 0, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .showcase-art {
+      height: 210px;
+      border-radius: var(--radius-md);
+      background:
+        radial-gradient(circle at 50% 35%, rgba(228, 194, 130, 0.24), transparent 62%),
+        linear-gradient(145deg, #1b140e, #0d0a08);
+      border: 1px solid rgba(201, 162, 94, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .showcase-emblem {
+      font-family: 'Amiri', serif;
+      font-size: 2.35rem;
+      color: var(--gold-bright);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .showcase-notes {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .showcase-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .showcase-price {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .showcase-price small {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    section.catalog-section,
+    section.notes-section {
+      padding: 68px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      color: var(--text-ivory);
+      line-height: 1.25;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 52ch;
+    }
+
+    /* Filter & Search Bar */
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 14px;
+      align-items: center;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 22px;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box input {
+      width: 100%;
+      height: 44px;
+      padding: 0 42px 0 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-obsidian);
+      color: var(--text-ivory);
+      font-size: 0.94rem;
+      transition: border-color var(--transition);
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--gold-primary);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 14px;
+      color: var(--gold-primary);
+      pointer-events: none;
+    }
+
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .pill-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+
+    .pill-btn:hover {
+      color: var(--text-ivory);
+      border-color: var(--gold-primary);
+    }
+
+    .pill-btn.active {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-primary));
+      color: #140f0a;
+      border-color: transparent;
+      font-weight: 800;
+    }
+
+    .sort-select {
+      height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-obsidian);
+      color: var(--text-ivory);
+      font-size: 0.92rem;
+    }
+
+    .sort-select:focus {
+      outline: none;
+      border-color: var(--gold-primary);
+    }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all var(--transition);
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+      box-shadow: var(--shadow-luxury);
+    }
+
+    .product-visual {
+      position: relative;
+      height: 205px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .product-visual.cat-perfume {
+      background:
+        radial-gradient(circle at 75% 25%, rgba(228, 194, 130, 0.24), transparent 60%),
+        linear-gradient(150deg, #211811, #110d0a);
+    }
+
+    .product-visual.cat-oud {
+      background:
+        radial-gradient(circle at 25% 25%, rgba(180, 118, 52, 0.28), transparent 60%),
+        linear-gradient(150deg, #25170e, #100c09);
+    }
+
+    .product-visual.cat-bakhoor {
+      background:
+        radial-gradient(circle at 50% 20%, rgba(212, 169, 92, 0.22), transparent 62%),
+        linear-gradient(150deg, #1d1712, #0f0c09);
+    }
+
+    .product-visual.cat-sets {
+      background:
+        radial-gradient(circle at 80% 70%, rgba(228, 194, 130, 0.22), transparent 60%),
+        linear-gradient(150deg, #231b13, #110d09);
+    }
+
+    .visual-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cat-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(11, 9, 8, 0.72);
+      border: 1px solid rgba(201, 162, 94, 0.35);
+      color: var(--gold-bright);
+    }
+
+    .fav-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(11, 9, 8, 0.72);
+      border: 1px solid rgba(201, 162, 94, 0.28);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: all var(--transition);
+    }
+
+    .fav-btn:hover,
+    .fav-btn.active {
+      color: #e66464;
+      border-color: #e66464;
+      transform: scale(1.06);
+    }
+
+    .visual-center {
+      text-align: center;
+      margin-block: auto;
+    }
+
+    .visual-title-ar {
+      font-family: 'Amiri', serif;
+      font-size: 1.55rem;
+      color: var(--gold-bright);
+      line-height: 1.2;
+    }
+
+    .visual-origin {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .product-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .rating-star {
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .product-name {
+      font-size: 1.32rem;
+      color: var(--text-ivory);
+      margin-bottom: 6px;
+    }
+
+    .product-desc {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .scent-pyramid {
+      background: rgba(11, 9, 8, 0.55);
+      border: 1px solid rgba(201, 162, 94, 0.14);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .scent-pyramid strong {
+      color: var(--gold-primary);
+    }
+
+    .product-bottom {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(201, 162, 94, 0.12);
+    }
+
+    .price-wrap .price-now {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .price-wrap .price-old {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      text-decoration: line-through;
+      margin-right: 6px;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-sm-outline {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.84rem;
+      color: var(--text-ivory);
+      transition: all var(--transition);
+    }
+
+    .btn-sm-outline:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-bright);
+    }
+
+    .btn-sm-gold {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-primary));
+      color: #140f0a;
+      font-size: 0.85rem;
+      font-weight: 800;
+      transition: all var(--transition);
+    }
+
+    .btn-sm-gold:hover {
+      filter: brightness(1.06);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+    }
+
+    /* Craft & Notes Section */
+    .notes-section {
+      border-top: 1px solid var(--border-subtle);
+      background: linear-gradient(180deg, rgba(20, 16, 13, 0.65), rgba(11, 9, 8, 0.95));
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .pillar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .pillar-num {
+      font-family: 'Amiri', serif;
+      font-size: 1.7rem;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+      color: var(--text-ivory);
+    }
+
+    .pillar-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer.site-footer {
+      border-top: 1px solid var(--border-strong);
+      background: #080605;
+      padding: 44px 0 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 28px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .footer-brand p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 10px;
+      max-width: 42ch;
+    }
+
+    .footer-col h4 {
+      color: var(--gold-bright);
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .footer-col a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    .footer-col a:hover {
+      color: var(--gold-bright);
+    }
+
+    .founders-strip {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(201, 162, 94, 0.06);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .founders-names {
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .copyright-line {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-dim);
+    }
+
+    /* Drawer & Modals */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(5px);
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition);
+    }
+
+    .backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: min(440px, 100vw);
+      height: 100vh;
+      background: var(--bg-elevated);
+      border-right: 1px solid var(--border-strong);
+      z-index: 130;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(-100%);
+      transition: transform var(--transition);
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      padding: 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-head h3 {
+      font-size: 1.45rem;
+      color: var(--gold-bright);
+    }
+
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-ivory);
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-btn:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-bright);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cart-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .cart-item-title {
+      font-weight: 700;
+      color: var(--text-ivory);
+      font-size: 0.96rem;
+    }
+
+    .cart-item-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .cart-item-price {
+      color: var(--gold-bright);
+      font-weight: 800;
+      font-size: 0.94rem;
+      margin-top: 4px;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 3px 8px;
+    }
+
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      color: var(--gold-bright);
+      font-weight: 800;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .remove-link {
+      font-size: 0.78rem;
+      color: var(--danger);
+      margin-right: 8px;
+    }
+
+    .drawer-foot {
+      padding: 18px 20px 22px;
+      border-top: 1px solid var(--border-subtle);
+      background: #100c09;
+    }
+
+    .coupon-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .coupon-row input {
+      flex: 1;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-ivory);
+      font-size: 0.88rem;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .summary-line.total {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      padding-top: 8px;
+      margin-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+      margin-bottom: 14px;
+    }
+
+    /* Modal Dialog */
+    .modal-box {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -46%) scale(0.96);
+      width: min(560px, 94vw);
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      z-index: 140;
+      opacity: 0;
+      pointer-events: none;
+      transition: all var(--transition);
+      box-shadow: var(--shadow-luxury);
+    }
+
+    .modal-box.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-head h3 {
+      font-size: 1.5rem;
+      color: var(--gold-bright);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text-ivory);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-obsidian);
+      color: var(--text-ivory);
+      font-size: 0.92rem;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold-primary);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 150;
+      background: var(--bg-card);
+      border: 1px solid var(--gold-primary);
+      color: var(--text-ivory);
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-luxury);
+      font-size: 0.9rem;
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: all var(--transition);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .products-grid,
+      .pillars-grid,
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+
+      .products-grid,
+      .pillars-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .icon-btn .btn-label {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Announcement -->
+  <div class="top-bar">
+    <span>شحن مجاني للطلبات فوق 450 ر.س • استخدم كود <code>AREJ15</code> لخصم 15% على مختارات العطور والبخور</span>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#" class="brand-logo" style="text-decoration:none;">
+        <span class="brand-serif">أَريجُ الوَقار</span>
+        <span class="brand-sub">HAUTE PARFUMERIE &amp; OUD</span>
+      </a>
+
+      <nav aria-label="التنقل الرئيسي">
+        <ul class="nav-links">
+          <li><a href="#catalog" class="active">المجموعة</a></li>
+          <li><a href="#craft">معايير النقاء</a></li>
+          <li><a href="#footer-info">تواصل وعناية</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="openFavoritesBtn" aria-label="المفضلة">
+          <span>♥</span>
+          <span class="btn-label">المفضلة</span>
+          <span class="badge-count" id="favCount">0</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="openCartBtn" aria-label="سلة التسوق">
+          <span>🛍</span>
+          <span class="btn-label">السلة</span>
+          <span class="badge-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-tag">✦ عطور نيش مركّزة • أخشاب عود مختارة • بخور معتق</div>
+        <h1>فخامة الحضور تبدأ من <em>أَريجٍ</em> لا يُنسى</h1>
+        <p>
+          دار متخصصة في صناعة وانتقاء العطور الشرقية والفرنسية الفاخرة، وأخشاب العود الطبيعية المعتقة، ودهن العود الصافي، والمعمول الملكي المصنوع بدقة وميزان عطري متوازن.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#catalog" class="btn-gold">تصفح العطور والبخور</a>
+          <button type="button" class="btn-outline" id="quickFeaturedBtn">اكتشف الإصدار الأبرز</button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-box">
+            <strong>100%</strong>
+            <span>عود طبيعي ومستخلصات نقية</span>
+          </div>
+          <div class="stat-box">
+            <strong>28% - 35%</strong>
+            <span>تركيز إكستريت وثبات يدوم</span>
+          </div>
+          <div class="stat-box">
+            <strong>تغليف هدايا</strong>
+            <span>صناديق مخملية مختومة بعناية</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-showcase">
+        <span class="showcase-badge">إصدار الدار المميز</span>
+        <div class="showcase-art">
+          <div class="showcase-emblem">سُلطانُ العُود</div>
+          <div class="showcase-notes">إكستريت دي بارفان • 100 مل • خشب عود معتق، عنبر كهرماني، زعفران، وورد طائفي</div>
+        </div>
+        <div class="showcase-footer">
+          <div class="showcase-price">
+            640 ر.س
+            <small>شامل الضريبة • تغليف فاخر</small>
+          </div>
+          <button type="button" class="btn-gold" id="addHeroFeaturedBtn">أضف إلى السلة</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog Section -->
+  <section class="catalog-section" id="catalog">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>مجموعة العطور والبخور</h2>
+          <p>تشكيلة دقيقة من العطور المركّزة، كِسَر العود الطبيعي، دهن العود، وبخور المعمول.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="ابحث باسم العطر، نوع العود، أو النوتات العطرية (مثل: عنبر، كمبودي، مسك)..."
+            aria-label="بحث في المنتجات"
+          />
+        </div>
+
+        <select id="sortSelect" class="sort-select" aria-label="ترتيب المنتجات">
+          <option value="featured">الترتيب: الأكثر تميزاً</option>
+          <option value="price-asc">السعر: من الأقل إلى الأعلى</option>
+          <option value="price-desc">السعر: من الأعلى إلى الأقل</option>
+          <option value="rating-desc">التقييم: الأعلى تقييماً</option>
+        </select>
+
+        <button type="button" class="btn-outline" id="resetFiltersBtn">إعادة ضبط</button>
+      </div>
+
+      <div class="category-pills" id="categoryPills" role="tablist" aria-label="تصنيفات العطور والبخور">
+        <button type="button" class="pill-btn active" data-category="all">الكل</button>
+        <button type="button" class="pill-btn" data-category="perfumes">عطور فاخرة</button>
+        <button type="button" class="pill-btn" data-category="oud">عود ودهن عود</button>
+        <button type="button" class="pill-btn" data-category="bakhoor">بخور ومعمول</button>
+        <button type="button" class="pill-btn" data-category="sets">أطقم عطرية</button>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Craft Section -->
+  <section class="notes-section" id="craft">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>معايير النقاء والصناعة</h2>
+          <p>نعتني بكل تفصيلة من اختيار الخامات العطرية حتى لحظة فتح العبوة.</p>
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="pillar-num">01</div>
+          <h3>تعتيق وتوازن عطري</h3>
+          <p>تُعتّق تركيباتنا العطرية في ظروف مضبوطة لدمج الافتتاحية والقلب والقاعدة بسلاسة دون حدة مزعجة.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">02</div>
+          <h3>أخشاب ودهن مختار</h3>
+          <p>ننتقي كِسَر العود والدهن بعناية فائقة لتقديم فوحان نظيف وثبات راقٍ يليق بالمجالس والمناسبات الخاصة.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">03</div>
+          <h3>حفظ وعناية مثالية</h3>
+          <p>تُعبّأ العطور والبخور في عبوات محكمة تحمي الزيوت العطرية من الضوء والحرارة وتحافظ على جودتها.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="footer-info">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="brand-serif" style="font-size:1.8rem; color:var(--gold-bright);">أَريجُ الوَقار</span>
+          <p>
+            وجهة متخصصة في العطور الفاخرة والبخور والعود الطبيعي، صُممت لتجمع بين أصالة النفحات الشرقية ورقّي الصياغة العطرية الحديثة.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>أقسام المتجر</h4>
+          <ul>
+            <li><a href="#catalog" data-jump-cat="perfumes">عطور فاخرة</a></li>
+            <li><a href="#catalog" data-jump-cat="oud">عود ودهن عود</a></li>
+            <li><a href="#catalog" data-jump-cat="bakhoor">بخور ومعمول</a></li>
+            <li><a href="#catalog" data-jump-cat="sets">أطقم عطرية</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>خدمة العملاء</h4>
+          <ul>
+            <li>التوصيل إلى جميع المدن</li>
+            <li>استخدام كود الخصم: <strong>AREJ15</strong></li>
+            <li>تغليف إهداء جاهز عند الطلب</li>
+            <li>الدعم الفني: care@areej-waqar.example</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="founders-strip">
+        <span>تأسيس الدار:</span>
+        <span class="founders-names">ابتهاج السفياني • جنى محمد • أسماء عدنان</span>
+      </div>
+
+      <div class="copyright-line">
+        جميع الحقوق محفوظة © <span id="yearSpan">2026</span> أَريجُ الوَقار للعطور والبخور
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Cart Drawer -->
+  <aside class="cart-drawer" id="cartDrawer" aria-label="سلة التسوق">
+    <div class="drawer-head">
+      <h3>سلة التسوق</h3>
+      <button type="button" class="close-btn" id="closeCartBtn" aria-label="إغلاق السلة">✕</button>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer"></div>
+
+    <div class="drawer-foot">
+      <div class="coupon-row">
+        <input type="text" id="couponInput" placeholder="أدخل كود الخصم (مثال: AREJ15)" aria-label="كود الخصم" />
+        <button type="button" class="btn-sm-gold" id="applyCouponBtn">تطبيق</button>
+      </div>
+
+      <div class="summary-line">
+        <span>المجموع الفرعي</span>
+        <span id="subtotalVal">0 ر.س</span>
+      </div>
+      <div class="summary-line" id="discountRow" style="display:none; color:var(--success);">
+        <span>الخصم (<span id="appliedCodeLabel"></span>)</span>
+        <span id="discountVal">-0 ر.س</span>
+      </div>
+      <div class="summary-line">
+        <span>الشحن</span>
+        <span id="shippingVal">35 ر.س</span>
+      </div>
+      <div class="summary-line total">
+        <span>الإجمالي المستحق</span>
+        <span id="totalVal">0 ر.س</span>
+      </div>
+
+      <button type="button" class="btn-gold" style="width:100%;" id="openCheckoutBtn">إتمام الطلب</button>
+    </div>
+  </aside>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-box" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
+    <div class="modal-head">
+      <h3 id="modalProductTitle">تفاصيل المنتج</h3>
+      <button type="button" class="close-btn" id="closeProductModal" aria-label="إغلاق النافذة">✕</button>
+    </div>
+    <div id="productModalBody"></div>
+  </div>
+
+  <!-- Favorites Modal -->
+  <div class="modal-box" id="favoritesModal" role="dialog" aria-modal="true" aria-labelledby="favoritesModalTitle">
+    <div class="modal-head">
+      <h3 id="favoritesModalTitle">القائمة المفضلة</h3>
+      <button type="button" class="close-btn" id="closeFavoritesModal" aria-label="إغلاق المفضلة">✕</button>
+    </div>
+    <div id="favoritesModalBody"></div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-box" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+    <div class="modal-head">
+      <h3 id="checkoutModalTitle">إتمام الطلب</h3>
+      <button type="button" class="close-btn" id="closeCheckoutModal" aria-label="إغلاق إتمام الطلب">✕</button>
+    </div>
+
+    <form id="checkoutForm">
+      <div class="form-group">
+        <label for="customerName">الاسم الكامل</label>
+        <input type="text" id="customerName" required placeholder="اكتب اسمك الكامل" />
+      </div>
+      <div class="form-group">
+        <label for="customerPhone">رقم الجوال</label>
+        <input type="tel" id="customerPhone" required placeholder="05xxxxxxxx" />
+      </div>
+      <div class="form-group">
+        <label for="customerCity">المدينة والعنوان</label>
+        <input type="text" id="customerCity" required placeholder="المدينة، الحي، الشارع" />
+      </div>
+      <div class="form-group">
+        <label for="giftOption">خيار التغليف</label>
+        <select id="giftOption">
+          <option value="تغليف أساسي فاخر">تغليف أساسي فاخر</option>
+          <option value="تغليف إهداء مع بطاقة معايدة">تغليف إهداء مع بطاقة معايدة</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="orderNotes">ملاحظات إضافية (اختياري)</label>
+        <textarea id="orderNotes" rows="2" placeholder="أي ملاحظات للتوصيل أو العينة التجريبية..."></textarea>
+      </div>
+
+      <div class="summary-line total">
+        <span>المبلغ الإجمالي</span>
+        <span id="checkoutTotalDisplay">0 ر.س</span>
+      </div>
+
+      <button type="submit" class="btn-gold" style="width:100%;">تأكيد الطلب الآن</button>
+    </form>
+
+    <div id="orderConfirmationBox" style="display:none; text-align:center; padding-block:12px;">
+      <div style="font-size:2.2rem; color:var(--success); margin-bottom:8px;">✓</div>
+      <h4 style="font-size:1.35rem; color:var(--gold-bright); margin-bottom:8px;">تم تسجيل طلبك بنجاح</h4>
+      <p style="color:var(--text-muted); font-size:0.94rem; margin-bottom:14px;">
+        رقم المرجع: <strong id="orderRefCode" style="color:var(--text-ivory);"></strong>
+      </p>
+      <button type="button" class="btn-gold" id="doneOrderBtn">متابعة التسوق</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+
+  <script>
+    const PRODUCTS = [
+      {
+        id: "sultan-oud-100",
+        name: "سُلطانُ العُود إكستريت",
+        category: "perfumes",
+        categoryLabel: "عطور فاخرة",
+        origin: "تركيبة شرقية • 100 مل",
+        price: 640,
+        oldPrice: 720,
+        rating: 4.9,
+        featured: true,
+        shortDesc: "عطر شرقي عميق يجمع بين فخامة العود، حرارة الزعفران، ودفء العنبر.",
+        notes: "الافتتاحية: زعفران، هيل • القلب: ورد طائفي، خشب أرز • القاعدة: عود معتق، عنبر، مسك",
+        details: "مستخلص عطري بتركيز 32% مصمم للمناسبات المسائية والأجواء الشتوية الفاخرة بثبات طويل."
+      },
+      {
+        id: "ambre-velours-100",
+        name: "عَنبر فيلور أو دو بارفان",
+        category: "perfumes",
+        categoryLabel: "عطور فاخرة",
+        origin: "أوروبي شرقي • 100 مل",
+        price: 530,
+        oldPrice: null,
+        rating: 4.8,
+        featured: true,
+        shortDesc: "تناغم مخملي بين العنبر الذهبي، الفانيليا الداكنة، وخشب الصندل الكريمي.",
+        notes: "الافتتاحية: برغموت، كمثرى • القلب: سوسن، عنبر • القاعدة: صندل أسترالي، فانيليا مدخنة",
+        details: "صياغة متوازنة تمنح حضوراً دافئاً وأنيقاً على مدار اليوم دون ثقل مفرط."
+      },
+      {
+        id: "noor-taif-75",
+        name: "نُور الطّائف والورد",
+        category: "perfumes",
+        categoryLabel: "عطور فاخرة",
+        origin: "إصدار محدود • 75 مل",
+        price: 485,
+        oldPrice: 540,
+        rating: 4.9,
+        featured: false,
+        shortDesc: "عبير وردي ناعم ممزوج بلمسات المسك الأبيض والباتشولي الخفيف.",
+        notes: "الافتتاحية: ليتشي، فلفل وردي • القلب: ورد طائفي، فاوانيا • القاعدة: مسك أبيض، باتشولي",
+        details: "مناسب للإطلالات اليومية الراقية واللقاءات الخاصة بلمسة أنثوية وشرقية متقنة."
+      },
+      {
+        id: "cambodi-royal-30g",
+        name: "عُود كَمبودي ملكي معتّق",
+        category: "oud",
+        categoryLabel: "عود ودهن عود",
+        origin: "كِسَر طبيعية • 30 جرام",
+        price: 790,
+        oldPrice: 890,
+        rating: 5.0,
+        featured: true,
+        shortDesc: "كِسَر عود كمبودي منتقاة بعناية ذات دخان نقي ورائحة بخورية عذبة.",
+        notes: "الطابع: دخان ناعم، لمسة عسلية خفيفة، عمق خشبي أصيل",
+        details: "مناسبة للمجالس والضيافة المميزة، وتطلق عبيرها بهدوء وثبات عند ملامسة الجمر الهادئ."
+      },
+      {
+        id: "dehn-laos-6ml",
+        name: "دُهن عُود لاوسي صافي",
+        category: "oud",
+        categoryLabel: "عود ودهن عود",
+        origin: "تقطير تقليدي • ربع تولة (6 مل)",
+        price: 690,
+        oldPrice: null,
+        rating: 4.9,
+        featured: true,
+        shortDesc: "دهن عود نقي غني بالعمق والصفاء مع تدرج عطري هادئ على البشرة والملابس.",
+        notes: "الطابع: خشبي عميق، توازن سويتي هادئ، ثبات عالٍ",
+        details: "مقطّر بدقة ليحافظ على نقاء الرائحة الأصلية دون روائح حادة أو مصطنعة."
+      },
+      {
+        id: "moroccan-oud-25g",
+        name: "عُود مَروكي مختار",
+        category: "oud",
+        categoryLabel: "عود ودهن عود",
+        origin: "كِسَر مختارة • 25 جرام",
+        price: 460,
+        oldPrice: null,
+        rating: 4.7,
+        featured: false,
+        shortDesc: "كِسَر عود مروكي عملية وعطرية برائحة واضحة تناسب الاستخدام اليومي والضيافة.",
+        notes: "الطابع: عود كلاسيكي، دفء خشبي، فوحان متوازن",
+        details: "اختيار مثالي لمن يبحث عن جودة عود واضحة وسعر مدروس للاستخدام المتكرر."
+      },
+      {
+        id: "mamoul-majlis-120g",
+        name: "مَعمول المَجلِس الفاخر",
+        category: "bakhoor",
+        categoryLabel: "بخور ومعمول",
+        origin: "خلطة الدار • 120 جرام",
+        price: 260,
+        oldPrice: 300,
+        rating: 4.8,
+        featured: true,
+        shortDesc: "أقراص معمول مشبعة بدهن العود والعنبر والمسك لتعطير المنزل والمجالس.",
+        notes: "المكونات الأساسية: مسحوق عود، عنبر، مسك، زيوت عطرية منتقاة",
+        details: "تمنح المكان عبقاً أصيلاً يدوم طويلاً برائحة متجانسة ومريحة."
+      },
+      {
+        id: "bakhoor-amber-150g",
+        name: "بَخور العَنبر والجاوي",
+        category: "bakhoor",
+        categoryLabel: "بخور ومعمول",
+        origin: "خلطة شرقية • 150 جرام",
+        price: 220,
+        oldPrice: null,
+        rating: 4.7,
+        featured: false,
+        shortDesc: "بخور غني بلمسات الجاوي والعنبر والخشب العطري لإضفاء سكينة وفخامة.",
+        notes: "المكونات الأساسية: جاوي، عنبر، أخشاب عطرية، لمسة توابل ناعمة",
+        details: "مثالي لتعطير غرف الاستقبال والملابس قبل المناسبات."
+      },
+      {
+        id: "royal-duet-set",
+        name: "طَقم الوَقار المَلكي (عطر + عود)",
+        category: "sets",
+        categoryLabel: "أطقم عطرية",
+        origin: "صندوق إهداء فاخر",
+        price: 920,
+        oldPrice: 1050,
+        rating: 5.0,
+        featured: true,
+        shortDesc: "طقم إهداء متكامل يجمع بين عطر سُلطان العُود (100 مل) و20 جرام من العود الكمبودي.",
+        notes: "المحتويات: زجاجة عطر 100 مل + علبة عود كمبودي 20 جرام",
+        details: "مصمم خصيصاً للإهداءات الراقية في الأعياد والمناسبات الخاصة داخل علبة فاخرة."
+      }
+    ];
+
+    const state = {
+      search: "",
+      category: "all",
+      sort: "featured",
+      cart: [],
+      favorites: [],
+      coupon: null
+    };
+
+    const $ = (selector) => document.querySelector(selector);
+
+    function formatSAR(amount) {
+      return `${Number(amount).toLocaleString("ar-SA")} ر.س`;
+    }
+
+    function showToast(message) {
+      const toast = $("#toastBox");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2600);
+    }
+
+    function getFilteredProducts() {
+      const q = state.search.trim().toLowerCase();
+
+      let list = PRODUCTS.filter((item) => {
+        const matchesCat = state.category === "all" || item.category === state.category;
+        const haystack = `${item.name} ${item.categoryLabel} ${item.shortDesc} ${item.notes} ${item.origin}`.toLowerCase();
+        const matchesQuery = !q || haystack.includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      if (state.sort === "price-asc") {
+        list = [...list].sort((a, b) => a.price - b.price);
+      } else if (state.sort === "price-desc") {
+        list = [...list].sort((a, b) => b.price - a.price);
+      } else if (state.sort === "rating-desc") {
+        list = [...list].sort((a, b) => b.rating - a.rating);
+      } else {
+        list = [...list].sort((a, b) => Number(b.featured) - Number(a.featured));
+      }
+
+      return list;
+    }
+
+    function renderProducts() {
+      const grid = $("#productsGrid");
+      const items = getFilteredProducts();
+
+      if (!items.length) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <p style="font-size:1.1rem; color:var(--text-ivory); margin-bottom:8px;">لم يتم العثور على منتجات مطابقة لبحثك.</p>
+            <p style="margin-bottom:16px;">جرّب كلمة أخرى أو اضغط على إعادة ضبط لعرض كافة العطور والبخور.</p>
+            <button type="button" class="btn-gold" id="emptyResetBtn">عرض جميع المنتجات</button>
+          </div>
+        `;
+        $("#emptyResetBtn")?.addEventListener("click", resetFilters);
+        return;
+      }
+
+      grid.innerHTML = items.map((item) => {
+        const isFav = state.favorites.includes(item.id);
+        return `
+          <article class="product-card" data-id="${item.id}">
+            <div class="product-visual cat-${item.category}">
+              <div class="visual-top">
+                <span class="cat-tag">${item.categoryLabel}</span>
+                <button
+                  type="button"
+                  class="fav-btn ${isFav ? "active" : ""}"
+                  data-fav-id="${item.id}"
+                  aria-label="إضافة ${item.name} إلى المفضلة"
+                  title="${isFav ? "إزالة من المفضلة" : "أضف إلى المفضلة"}"
+                >${isFav ? "♥" : "♡"}</button>
+              </div>
+              <div class="visual-center">
+                <div class="visual-title-ar">${item.name}</div>
+                <div class="visual-origin">${item.origin}</div>
+              </div>
+              <div></div>
+            </div>
+
+            <div class="product-body">
+              <div class="product-meta-row">
+                <span>${item.categoryLabel}</span>
+                <span class="rating-star">★ ${item.rating.toFixed(1)}</span>
+              </div>
+
+              <h3 class="product-name">${item.name}</h3>
+              <p class="product-desc">${item.shortDesc}</p>
+
+              <div class="scent-pyramid">
+                <strong>النفحات:</strong> ${item.notes}
+              </div>
+
+              <div class="product-bottom">
+                <div class="price-wrap">
+                  <span class="price-now">${formatSAR(item.price)}</span>
+                  ${item.oldPrice ? `<span class="price-old">${formatSAR(item.oldPrice)}</span>` : ""}
+                </div>
+
+                <div class="card-actions">
+                  <button type="button" class="btn-sm-outline" data-detail-id="${item.id}">التفاصيل</button>
+                  <button type="button" class="btn-sm-gold" data-add-id="${item.id}">إضافة</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function toggleFavorite(id) {
+      const idx = state.favorites.indexOf(id);
+      const product = PRODUCTS.find((p) => p.id === id);
+      if (idx > -1) {
+        state.favorites.splice(idx, 1);
+        showToast(`تمت إزالة "${product.name}" من المفضلة`);
+      } else {
+        state.favorites.push(id);
+        showToast(`تمت إضافة "${product.name}" إلى المفضلة`);
+      }
+      updateBadges();
+      renderProducts();
+      if ($("#favoritesModal").classList.contains("open")) {
+        renderFavoritesModal();
+      }
+    }
+
+    function addToCart(id, qty = 1) {
+      const product = PRODUCTS.find((p) => p.id === id);
+      if (!product) return;
+
+      const existing = state.cart.find((c) => c.id === id);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        state.cart.push({ id, qty });
+      }
+
+      updateBadges();
+      renderCart();
+      showToast(`تمت إضافة "${product.name}" إلى السلة`);
+    }
+
+    function updateCartQty(id, delta) {
+      const item = state.cart.find((c) => c.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        state.cart = state.cart.filter((c) => c.id !== id);
+      }
+      updateBadges();
+      renderCart();
+    }
+
+    function removeFromCart(id) {
+      state.cart = state.cart.filter((c) => c.id !== id);
+      updateBadges();
+      renderCart();
+    }
+
+    function getCartTotals() {
+      const subtotal = state.cart.reduce((sum, entry) => {
+        const prod = PRODUCTS.find((p) => p.id === entry.id);
+        return sum + (prod ? prod.price * entry.qty : 0);
+      }, 0);
+
+      let discount = 0;
+      if (state.coupon === "AREJ15" && subtotal > 0) {
+        discount = Math.round(subtotal * 0.15);
+      }
+
+      const afterDiscount = Math.max(0, subtotal - discount);
+      const shipping = subtotal === 0 || afterDiscount >= 450 ? 0 : 35;
+      const total = afterDiscount + shipping;
+
+      return { subtotal, discount, shipping, total };
+    }
+
+    function updateBadges() {
+      const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      $("#cartCount").textContent = totalQty;
+      $("#favCount").textContent = state.favorites.length;
+    }
+
+    function renderCart() {
+      const container = $("#cartItemsContainer");
+      const { subtotal, discount, shipping, total } = getCartTotals();
+
+      if (!state.cart.length) {
+        container.innerHTML = `
+          <div style="text-align:center; padding:42px 14px; color:var(--text-muted);">
+            <p style="font-size:1.05rem; color:var(--text-ivory); margin-bottom:6px;">سلتك فارغة حالياً</p>
+            <p style="font-size:0.88rem;">اختر عطرك أو بخورك المفضل وابدأ بإضافته إلى السلة.</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = state.cart.map((entry) => {
+          const prod = PRODUCTS.find((p) => p.id === entry.id);
+          if (!prod) return "";
+          return `
+            <div class="cart-item">
+              <div>
+                <div class="cart-item-title">${prod.name}</div>
+                <div class="cart-item-sub">${prod.origin}</div>
+                <div class="cart-item-price">${formatSAR(prod.price * entry.qty)}</div>
+              </div>
+              <div style="display:flex; align-items:center;">
+                <div class="qty-controls">
+                  <button type="button" class="qty-btn" data-qty-id="${prod.id}" data-delta="-1" aria-label="إنقاص الكمية">−</button>
+                  <span style="min-width:18px; text-align:center; font-weight:700; font-size:0.9rem;">${entry.qty}</span>
+                  <button type="button" class="qty-btn" data-qty-id="${prod.id}" data-delta="1" aria-label="زيادة الكمية">+</button>
+                </div>
+                <button type="button" class="remove-link" data-remove-id="${prod.id}">حذف</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      $("#subtotalVal").textContent = formatSAR(subtotal);
+      $("#shippingVal").textContent = shipping === 0 && subtotal > 0 ? "مجاني" : formatSAR(shipping);
+      $("#totalVal").textContent = formatSAR(total);
+      $("#checkoutTotalDisplay").textContent = formatSAR(total);
+
+      if (discount > 0) {
+        $("#discountRow").style.display = "flex";
+        $("#appliedCodeLabel").textContent = state.coupon;
+        $("#discountVal").textContent = `-${formatSAR(discount)}`;
+      } else {
+        $("#discountRow").style.display = "none";
+      }
+    }
+
+    function openProductModal(id) {
+      const prod = PRODUCTS.find((p) => p.id === id);
+      if (!prod) return;
+
+      $("#modalProductTitle").textContent = prod.name;
+      $("#productModalBody").innerHTML = `
+        <div style="margin-bottom:14px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <span class="cat-tag">${prod.categoryLabel}</span>
+          <span style="font-size:0.86rem; color:var(--text-muted);">${prod.origin}</span>
+          <span class="rating-star" style="margin-right:auto;">★ ${prod.rating.toFixed(1)}</span>
+        </div>
+
+        <p style="color:var(--text-ivory); font-size:0.98rem; margin-bottom:12px;">${prod.details}</p>
+
+        <div class="scent-pyramid" style="margin-bottom:16px; font-size:0.88rem;">
+          <strong>التركيبة والنفحات:</strong> ${prod.notes}
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:12px; border-top:1px solid var(--border-subtle);">
+          <div class="price-wrap">
+            <span class="price-now" style="font-size:1.3rem;">${formatSAR(prod.price)}</span>
+            ${prod.oldPrice ? `<span class="price-old">${formatSAR(prod.oldPrice)}</span>` : ""}
+          </div>
+          <button type="button" class="btn-gold" id="modalAddToCartBtn">أضف إلى السلة</button>
+        </div>
+      `;
+
+      $("#modalAddToCartBtn").addEventListener("click", () => {
+        addToCart(prod.id, 1);
+        closeAllModals();
+      });
+
+      openModal("#productModal");
+    }
+
+    function renderFavoritesModal() {
+      const body = $("#favoritesModalBody");
+      if (!state.favorites.length) {
+        body.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:24px 10px;">لم تقم بإضافة أي منتج إلى المفضلة بعد.</p>`;
+        return;
+      }
+
+      body.innerHTML = state.favorites.map((id) => {
+        const prod = PRODUCTS.find((p) => p.id === id);
+        if (!prod) return "";
+        return `
+          <div class="cart-item" style="margin-bottom:10px;">
+            <div>
+              <div class="cart-item-title">${prod.name}</div>
+              <div class="cart-item-sub">${prod.categoryLabel} • ${formatSAR(prod.price)}</div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn-sm-gold" data-fav-add="${prod.id}">إضافة للسلة</button>
+              <button type="button" class="btn-sm-outline" data-fav-remove="${prod.id}">إزالة</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openModal(selector) {
+      closeAllModals(false);
+      $("#backdrop").classList.add("open");
+      $(selector).classList.add("open");
+    }
+
+    function openCartDrawer() {
+      closeAllModals(false);
+      $("#backdrop").classList.add("open");
+      $("#cartDrawer").classList.add("open");
+    }
+
+    function closeAllModals(removeBackdrop = true) {
+      $("#cartDrawer").classList.remove("open");
+      document.querySelectorAll(".modal-box").forEach((m) => m.classList.remove("open"));
+      if (removeBackdrop) {
+        $("#backdrop").classList.remove("open");
+      }
+    }
+
+    function resetFilters() {
+      state.search = "";
+      state.category = "all";
+      state.sort = "featured";
+      $("#searchInput").value = "";
+      $("#sortSelect").value = "featured";
+      document.querySelectorAll(".pill-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.category === "all");
+      });
+      renderProducts();
+    }
+
+    // Event Listeners
+    $("#searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderProducts();
+    });
+
+    $("#sortSelect").addEventListener("change", (e) => {
+      state.sort = e.target.value;
+      renderProducts();
+    });
+
+    $("#resetFiltersBtn").addEventListener("click", resetFilters);
+
+    $("#categoryPills").addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill-btn");
+      if (!btn) return;
+      state.category = btn.dataset.category;
+      document.querySelectorAll(".pill-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts();
+    });
+
+    document.querySelectorAll("[data-jump-cat]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const cat = link.dataset.jumpCat;
+        state.category = cat;
+        document.querySelectorAll(".pill-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.category === cat);
+        });
+        renderProducts();
+      });
+    });
+
+    $("#productsGrid").addEventListener("click", (e) => {
+      const addBtn = e.target.closest("[data-add-id]");
+      const detailBtn = e.target.closest("[data-detail-id]");
+      const favBtn = e.target.closest("[data-fav-id]");
+
+      if (addBtn) addToCart(addBtn.dataset.addId, 1);
+      if (detailBtn) openProductModal(detailBtn.dataset.detailId);
+      if (favBtn) toggleFavorite(favBtn.dataset.favId);
+    });
+
+    $("#addHeroFeaturedBtn").addEventListener("click", () => addToCart("sultan-oud-100", 1));
+    $("#quickFeaturedBtn").addEventListener("click", () => openProductModal("sultan-oud-100"));
+
+    $("#openCartBtn").addEventListener("click", () => {
+      renderCart();
+      openCartDrawer();
+    });
+
+    $("#closeCartBtn").addEventListener("click", () => closeAllModals());
+    $("#closeProductModal").addEventListener("click", () => closeAllModals());
+    $("#closeFavoritesModal").addEventListener("click", () => closeAllModals());
+    $("#closeCheckoutModal").addEventListener("click", () => closeAllModals());
+    $("#backdrop").addEventListener("click", () => closeAllModals());
+
+    $("#openFavoritesBtn").addEventListener("click", () => {
+      renderFavoritesModal();
+      openModal("#favoritesModal");
+    });
+
+    $("#favoritesModalBody").addEventListener("click", (e) => {
+      const addId = e.target.dataset.favAdd;
+      const remId = e.target.dataset.favRemove;
+      if (addId) {
+        addToCart(addId, 1);
+      }
+      if (remId) {
+        toggleFavorite(remId);
+      }
+    });
+
+    $("#cartItemsContainer").addEventListener("click", (e) => {
+      const qtyBtn = e.target.closest("[data-qty-id]");
+      const remBtn = e.target.closest("[data-remove-id]");
+
+      if (qtyBtn) {
+        updateCartQty(qtyBtn.dataset.qtyId, Number(qtyBtn.dataset.delta));
+      }
+      if (remBtn) {
+        removeFromCart(remBtn.dataset.removeId);
+      }
+    });
+
+    $("#applyCouponBtn").addEventListener("click", () => {
+      const code = $("#couponInput").value.trim().toUpperCase();
+      if (!code) {
+        state.coupon = null;
+        renderCart();
+        showToast("تم إزالة كود الخصم");
+        return;
+      }
+      if (code === "AREJ15") {
+        state.coupon = "AREJ15";
+        renderCart();
+        showToast("تم تطبيق خصم 15% بنجاح");
+      } else {
+        showToast("كود الخصم غير صحيح، جرّب AREJ15");
+      }
+    });
+
+    $("#openCheckoutBtn").addEventListener("click", () => {
+      if (!state.cart.length) {
+        showToast("أضف منتجاً واحداً على الأقل قبل إتمام الطلب");
+        return;
+      }
+      renderCart();
+      $("#checkoutForm").style.display = "block";
+      $("#orderConfirmationBox").style.display = "none";
+      openModal("#checkoutModal");
+    });
+
+    $("#checkoutForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const orderCode = `AW-${Math.floor(100000 + Math.random() * 900000)}`;
+      $("#orderRefCode").textContent = orderCode;
+      $("#checkoutForm").style.display = "none";
+      $("#orderConfirmationBox").style.display = "block";
+
+      state.cart = [];
+      state.coupon = null;
+      $("#couponInput").value = "";
+      updateBadges();
+      renderCart();
+    });
+
+    $("#doneOrderBtn").addEventListener("click", () => {
+      closeAllModals();
+      $("#checkoutForm").reset();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeAllModals();
+    });
+
+    $("#yearSpan").textContent = new Date().getFullYear();
+    renderProducts();
+    renderCart();
+    updateBadges();
+  </script>
+</body>
+</html>
